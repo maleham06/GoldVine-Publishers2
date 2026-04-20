@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Admin Dashboard | GoldVine Publishers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #FFD700;
+            --gold-dark: #DAA520;
+            --gold-light: #FFF8E7;
+            --charcoal: #1a1a2e;
+            --charcoal-light: #16213e;
+            --success: #00b894;
+            --danger: #d63031;
+            --text-dark: #2d3436;
+            --text-light: #636e72;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --shadow-sm: 0 4px 15px rgba(0,0,0,0.05);
+            --shadow-md: 0 8px 30px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        /* Admin Layout */
+        .admin-wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .admin-sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, var(--charcoal) 0%, var(--charcoal-light) 100%);
+            color: var(--white);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            border-right: 3px solid var(--gold);
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-header h2 {
+            color: var(--gold);
+            font-size: 1.5rem;
+        }
+
+        .sidebar-header p {
+            font-size: 0.7rem;
+            opacity: 0.6;
+            margin-top: 0.25rem;
+        }
+
+        .admin-menu {
+            list-style: none;
+            padding: 1rem;
+        }
+
+        .admin-menu li {
+            padding: 0.875rem 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 500;
+        }
+
+        .admin-menu li:hover,
+        .admin-menu li.active {
+            background: var(--gold);
+            color: var(--charcoal);
+        }
+
+        .back-link {
+            padding: 1rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .back-link a {
+            color: var(--gold);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Admin Main Content */
+        .admin-main {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+            background: var(--bg-light);
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .admin-header h1 {
+            font-size: 1.8rem;
+            color: var(--charcoal);
+        }
+
+        .admin-badge {
+            background: var(--gold);
+            padding: 0.25rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: var(--charcoal);
+        }
+
+        /* Admin Tabs */
+        .admin-tab {
+            display: none;
+        }
+
+        .admin-tab.active {
+            display: block;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stats-grid.mini {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            border-bottom: 4px solid var(--gold);
+        }
+
+        .stat-card h2 {
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            color: var(--text-light);
+        }
+
+        /* Admin Cards */
+        .admin-card {
+            background: var(--white);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .admin-card h3 {
+            margin-bottom: 1.5rem;
+            color: var(--charcoal);
+            border-left: 4px solid var(--gold);
+            padding-left: 1rem;
+        }
+
+        /* Forms */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 0.75rem;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.1);
+        }
+
+        /* Image Upload Area */
+        .image-upload-area {
+            border: 2px dashed #e0e0e0;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background: #f9f9f9;
+        }
+
+        .image-upload-area:hover {
+            border-color: var(--gold);
+            background: var(--gold-light);
+        }
+
+        .image-preview {
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        .image-preview img {
+            max-width: 150px;
+            max-height: 150px;
+            border-radius: 0.75rem;
+            box-shadow: var(--shadow-sm);
+            border: 2px solid var(--gold);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--charcoal);
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: var(--text-dark);
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 0.5rem;
+        }
+
+        /* Products List */
+        .products-list,
+        .transactions-list,
+        .orders-list {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .product-item {
+            background: #f9f9f9;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            border-radius: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-left: 3px solid var(--gold);
+        }
+
+        .product-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .product-thumb {
+            width: 50px;
+            height: 50px;
+            border-radius: 0.5rem;
+            object-fit: cover;
+            background: #f0f0f0;
+        }
+
+        .delete-btn {
+            color: var(--danger);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .delete-btn:hover {
+            background: rgba(214, 48, 49, 0.1);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-light);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            color: white;
+            z-index: 5000;
+            animation: slideIn 0.3s ease;
+        }
+
+        .toast.success {
+            background: var(--success);
+        }
+
+        .toast.error {
+            background: var(--danger);
+        }
+
+        .toast.info {
+            background: #f39c12;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .admin-sidebar {
+                width: 100%;
+                position: relative;
+                height: auto;
+            }
+            .admin-main {
+                margin-left: 0;
+                padding: 1rem;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-wrapper">
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <h2>GOLDVINE</h2>
+                <p>Admin Control Panel</p>
+            </div>
+            <ul class="admin-menu">
+                <li class="active" data-tab="dashboard">
+                    <i class="fas fa-chart-line"></i> Dashboard
+                </li>
+                <li data-tab="add-book">
+                    <i class="fas fa-plus-circle"></i> Add New Book
+                </li>
+                <li data-tab="manage-books">
+                    <i class="fas fa-book"></i> Manage Books
+                </li>
+                <li data-tab="transactions">
+                    <i class="fas fa-money-bill-wave"></i> Track Money
+                </li>
+                <li data-tab="orders">
+                    <i class="fas fa-users"></i> Customer Orders
+                </li>
+            </ul>
+            <div class="back-link">
+                <a href="index.html">
+                    <i class="fas fa-arrow-left"></i> Back to Main Site
+                </a>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1>Admin <span style="color: var(--gold);">Dashboard</span></h1>
+                <span class="admin-badge"><i class="fas fa-shield-alt"></i> Secure</span>
+            </div>
+
+            <!-- Dashboard Tab -->
+            <div id="dashboard-tab" class="admin-tab active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h2 id="statRevenue">0 UGX</h2>
+                        <p>Total Revenue</p>
+                    </div>
+                    <div class="stat-card">
+                        <h2 id="statOrders">0</h2>
+                        <p>Completed Orders</p>
+                    </div>
+                    <div class="stat-card">
+                        <h2 id="statProducts">0</h2>
+                        <p>Products in Store</p>
+                    </div>
+                </div>
+                <div class="admin-card">
+                    <h3>Recent Customer Activity</h3>
+                    <div id="recentActivity"></div>
+                </div>
+            </div>
+
+            <!-- Add Book Tab with Image Upload -->
+            <div id="add-book-tab" class="admin-tab">
+                <div class="admin-card">
+                    <h3><i class="fas fa-plus-circle"></i> Add New Educational Book</h3>
+                    <form id="addBookForm" enctype="multipart/form-data">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Book Title *</label>
+                                <input type="text" id="bookTitle" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Subject *</label>
+                                <input type="text" id="bookSubject" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Class Level *</label>
+                                <input type="text" id="bookClass" placeholder="e.g., P1, S1" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Education Level *</label>
+                                <select id="bookLevel" required>
+                                    <option value="primary">Primary (P1-P7)</option>
+                                    <option value="secondary">Secondary (S1-S3)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Price (UGX) *</label>
+                                <input type="number" id="bookPrice" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Author Name *</label>
+                                <input type="text" id="bookAuthor" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="bookDescription" rows="3" placeholder="Book description..."></textarea>
+                        </div>
+                        
+                        <!-- Image Upload Section -->
+                        <div class="form-group">
+                            <label>Book Cover Image (PNG/JPG)</label>
+                            <div class="image-upload-area" id="imageUploadArea">
+                                <i class="fas fa-cloud-upload-alt" style="font-size: 2rem; color: var(--gold);"></i>
+                                <p>Click or drag and drop to upload book cover</p>
+                                <p style="font-size: 0.8rem; color: #666;">PNG, JPG files only (Max 2MB)</p>
+                                <input type="file" id="bookImageFile" accept="image/png, image/jpeg, image/jpg" style="display: none;">
+                                <button type="button" class="btn-secondary" onclick="document.getElementById('bookImageFile').click()">Select Image</button>
+                            </div>
+                            <div class="image-preview" id="imagePreview" style="display: none;">
+                                <img id="previewImg" src="" alt="Preview">
+                                <button type="button" class="btn-secondary" onclick="removeImage()">Remove Image</button>
+                            </div>
+                            <input type="hidden" id="bookImageData" value="">
+                        </div>
+                        
+                        <button type="submit" class="btn-gold"><i class="fas fa-save"></i> Add Book to Store</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Manage Books Tab -->
+            <div id="manage-books-tab" class="admin-tab">
+                <div class="admin-card">
+                    <h3><i class="fas fa-book"></i> All Products in Inventory</h3>
+                    <div id="productsList" class="products-list"></div>
+                </div>
+            </div>
+
+            <!-- Transactions Tab -->
+            <div id="transactions-tab" class="admin-tab">
+                <div class="admin-card">
+                    <h3><i class="fas fa-chart-line"></i> Financial Summary</h3>
+                    <div class="stats-grid mini">
+                        <div class="stat-card">
+                            <h2 id="financeTotal">0 UGX</h2>
+                            <p>Total Collected</p>
+                        </div>
+                        <div class="stat-card">
+                            <h2 id="financeCount">0</h2>
+                            <p>Successful Payments</p>
+                        </div>
+                    </div>
+                    <h3>Transaction History</h3>
+                    <div id="transactionsList" class="transactions-list"></div>
+                </div>
+            </div>
+
+            <!-- Orders Tab -->
+            <div id="orders-tab" class="admin-tab">
+                <div class="admin-card">
+                    <h3><i class="fas fa-truck"></i> Customer Orders with Contact Options</h3>
+                    <div id="customerOrdersList" class="orders-list"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // ============ DATA MANAGEMENT ============
+        let books = [];
+        let transactions = [];
+        let nextId = 1;
+        
+        // Default books with sample images (using data URLs for demo)
+        const defaultBooks = [
+            { id: 1, title: "P1 Mathematics Learner's Book", class: "P1", subject: "Mathematics", level: "primary", price: 25000, author: "Mukasa John", description: "Comprehensive math skills for early learners.", imageData: null },
+            { id: 2, title: "P1 English Activity Book", class: "P1", subject: "English", level: "primary", price: 22000, author: "Sarah Namuli", description: "Fun-filled English activities.", imageData: null },
+            { id: 3, title: "S1 Physics (CBC)", class: "S1", subject: "Physics", level: "secondary", price: 45000, author: "Dr. Luta James", description: "New Competence Based Curriculum.", imageData: null },
+            { id: 4, title: "S1 ICT (CBC)", class: "S1", subject: "ICT", level: "secondary", price: 40000, author: "S. Kintu", description: "Digital literacy and computer basics.", imageData: null }
+        ];
+
+        // Check admin authentication
+        if (!sessionStorage.getItem('admin_logged_in')) {
+            window.location.href = 'admin-login.html';
+        }
+
+        function showToast(message, type) {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-triangle' : 'fa-info-circle'}"></i> ${message}`;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Convert file to base64
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = error => reject(error);
+            });
+        }
+
+        // Image upload handlers
+        const imageUploadArea = document.getElementById('imageUploadArea');
+        const imageFileInput = document.getElementById('bookImageFile');
+        const imagePreview = document.getElementById('imagePreview');
+        const previewImg = document.getElementById('previewImg');
+        const imageDataInput = document.getElementById('bookImageData');
+
+        imageUploadArea.addEventListener('click', () => {
+            imageFileInput.click();
+        });
+
+        imageUploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            imageUploadArea.style.borderColor = 'var(--gold)';
+            imageUploadArea.style.background = 'var(--gold-light)';
+        });
+
+        imageUploadArea.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            imageUploadArea.style.borderColor = '#e0e0e0';
+            imageUploadArea.style.background = '#f9f9f9';
+        });
+
+        imageUploadArea.addEventListener('drop', async (e) => {
+            e.preventDefault();
+            imageUploadArea.style.borderColor = '#e0e0e0';
+            imageUploadArea.style.background = '#f9f9f9';
+            const file = e.dataTransfer.files[0];
+            if (file && (file.type === 'image/png' || file.type === 'image/jpeg')) {
+                const base64 = await fileToBase64(file);
+                previewImg.src = base64;
+                imagePreview.style.display = 'block';
+                imageUploadArea.style.display = 'none';
+                imageDataInput.value = base64;
+            } else {
+                showToast('Please upload PNG or JPG file', 'error');
+            }
+        });
+
+        imageFileInput.addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                if (file.type === 'image/png' || file.type === 'image/jpeg') {
+                    const base64 = await fileToBase64(file);
+                    previewImg.src = base64;
+                    imagePreview.style.display = 'block';
+                    imageUploadArea.style.display = 'none';
+                    imageDataInput.value = base64;
+                } else {
+                    showToast('Please upload PNG or JPG file', 'error');
+                }
+            }
+        });
+
+        function removeImage() {
+            imagePreview.style.display = 'none';
+            imageUploadArea.style.display = 'block';
+            imageDataInput.value = '';
+            imageFileInput.value = '';
+        }
+
+        window.removeImage = removeImage;
+
+        function saveBooks() {
+            localStorage.setItem('goldvine_books', JSON.stringify(books));
+        }
+
+        function saveTransactions() {
+            localStorage.setItem('goldvine_transactions', JSON.stringify(transactions));
+        }
+
+        function loadData() {
+            const storedBooks = localStorage.getItem('goldvine_books');
+            if (storedBooks) {
+                books = JSON.parse(storedBooks);
+                nextId = Math.max(...books.map(b => b.id), 0) + 1;
+            } else {
+                books = defaultBooks;
+                saveBooks();
+                nextId = 5;
+            }
+            const storedTrans = localStorage.getItem('goldvine_transactions');
+            if (storedTrans) {
+                transactions = JSON.parse(storedTrans);
+            } else {
+                saveTransactions();
+            }
+        }
+
+        function addBook(bookData) {
+            const newBook = {
+                id: nextId++,
+                title: bookData.title,
+                class: bookData.class,
+                subject: bookData.subject,
+                level: bookData.level,
+                price: parseInt(bookData.price),
+                author: bookData.author,
+                description: bookData.description || 'Premium educational material',
+                imageData: bookData.imageData || null
+            };
+            books.push(newBook);
+            saveBooks();
+            return newBook;
+        }
+
+        function deleteBook(bookId) {
+            books = books.filter(b => b.id !== bookId);
+            saveBooks();
+        }
+
+        // Tab switching
+        document.querySelectorAll('.admin-menu li').forEach(item => {
+            item.addEventListener('click', function() {
+                const tabId = this.dataset.tab;
+                document.querySelectorAll('.admin-menu li').forEach(li => li.classList.remove('active'));
+                this.classList.add('active');
+                document.querySelectorAll('.admin-tab').forEach(tab => tab.classList.remove('active'));
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+                if (tabId === 'manage-books') renderProductsList();
+                if (tabId === 'transactions') renderTransactionsList();
+                if (tabId === 'orders') renderCustomerOrders();
+                if (tabId === 'dashboard') updateStats();
+            });
+        });
+
+        // Add book form
+        document.getElementById('addBookForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const bookData = {
+                title: document.getElementById('bookTitle').value,
+                subject: document.getElementById('bookSubject').value,
+                class: document.getElementById('bookClass').value,
+                level: document.getElementById('bookLevel').value,
+                price: document.getElementById('bookPrice').value,
+                author: document.getElementById('bookAuthor').value,
+                description: document.getElementById('bookDescription').value,
+                imageData: document.getElementById('bookImageData').value
+            };
+            addBook(bookData);
+            showToast('Book added successfully with cover image!', 'success');
+            this.reset();
+            removeImage();
+            if (document.getElementById('manage-books-tab').classList.contains('active')) {
+                renderProductsList();
+            }
+            updateStats();
+        });
+
+        function renderProductsList() {
+            const container = document.getElementById('productsList');
+            if (!container) return;
+            if (books.length === 0) {
+                container.innerHTML = '<div class="empty-state">No products found.</div>';
+                return;
+            }
+            container.innerHTML = books.map(book => `
+                <div class="product-item">
+                    <div class="product-info">
+                        ${book.imageData ? `<img src="${book.imageData}" class="product-thumb" alt="${escapeHtml(book.title)}">` : '<div class="product-thumb" style="background: linear-gradient(135deg, var(--gold-light) 0%, #ffe6b3 100%); display: flex; align-items: center; justify-content: center;"><i class="fas fa-book" style="color: var(--gold);"></i></div>'}
+                        <div>
+                            <strong>${escapeHtml(book.title)}</strong><br>
+                            <small>${book.class} | ${book.subject} | ${book.price.toLocaleString()} UGX</small>
+                        </div>
+                    </div>
+                    <div>
+                        <i class="fas fa-trash delete-btn" onclick="deleteBookItem(${book.id})"></i>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.deleteBookItem = function(bookId) {
+            if (confirm('Remove this book permanently?')) {
+                deleteBook(bookId);
+                renderProductsList();
+                updateStats();
+                showToast('Book deleted successfully', 'info');
+            }
+        };
+
+        function renderTransactionsList() {
+            const container = document.getElementById('transactionsList');
+            if (!container) return;
+            if (transactions.length === 0) {
+                container.innerHTML = '<div class="empty-state">No transactions yet.</div>';
+                return;
+            }
+            container.innerHTML = transactions.map(t => `
+                <div class="transaction-item" style="background: #f9f9f9; padding: 1rem; margin-bottom: 0.75rem; border-radius: 0.75rem; border-left: 3px solid var(--gold);">
+                    <div>
+                        <strong>${escapeHtml(t.customerName)}</strong><br>
+                        <small>${t.date}</small><br>
+                        Amount: ${t.amount.toLocaleString()} UGX<br>
+                        Reference: ${t.reference}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderCustomerOrders() {
+            const container = document.getElementById('customerOrdersList');
+            if (!container) return;
+            if (transactions.length === 0) {
+                container.innerHTML = '<div class="empty-state">No customer orders yet.</div>';
+                return;
+            }
+            container.innerHTML = transactions.map(order => `
+                <div class="order-item" style="background: #f9f9f9; padding: 1rem; margin-bottom: 0.75rem; border-radius: 0.75rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; border-left: 3px solid var(--gold);">
+                    <div>
+                        <strong>${escapeHtml(order.customerName)}</strong><br>
+                        <small>${order.date}</small><br>
+                        Total: ${order.amount.toLocaleString()} UGX<br>
+                        Reference: ${order.reference}
+                    </div>
+                    <div class="contact-buttons" style="display: flex; gap: 0.5rem;">
+                        <a href="https://wa.me/256700660194?text=Order%20${order.reference}" class="whatsapp-btn-small" target="_blank" style="background: #25D366; color: white; padding: 0.25rem 0.75rem; border-radius: 50px; text-decoration: none; font-size: 0.75rem;">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </a>
+                        <a href="tel:+256700660194" class="call-btn-small" style="background: var(--charcoal); color: white; padding: 0.25rem 0.75rem; border-radius: 50px; text-decoration: none; font-size: 0.75rem;">
+                            <i class="fas fa-phone"></i> Call
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateStats() {
+            const totalRevenue = transactions.reduce((sum, t) => sum + t.amount, 0);
+            document.getElementById('statRevenue').innerText = totalRevenue.toLocaleString() + ' UGX';
+            document.getElementById('statOrders').innerText = transactions.length;
+            document.getElementById('statProducts').innerText = books.length;
+            document.getElementById('financeTotal').innerText = totalRevenue.toLocaleString() + ' UGX';
+            document.getElementById('financeCount').innerText = transactions.length;
+            
+            const recentActivity = document.getElementById('recentActivity');
+            if (transactions.length === 0) {
+                recentActivity.innerHTML = '<div class="empty-state">No recent activity.</div>';
+            } else {
+                recentActivity.innerHTML = transactions.slice(0, 5).map(t => `
+                    <div style="padding: 0.75rem; border-bottom: 1px solid #eee;">
+                        ${escapeHtml(t.customerName)} - ${t.amount.toLocaleString()} UGX<br>
+                        <small>${t.date}</small>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Initialize
+        loadData();
+        renderProductsList();
+        renderTransactionsList();
+        renderCustomerOrders();
+        updateStats();
+    </script>
+</body>
+</html>

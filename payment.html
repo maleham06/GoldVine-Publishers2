@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout | GoldVine Publishers</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .checkout-container { max-width: 1000px; margin: 40px auto; display: grid; grid-template-columns: 1.5fr 1fr; gap: 30px; }
+        
+        /* Payment Method Selection */
+        .payment-methods { display: flex; gap: 15px; margin-bottom: 30px; }
+        .method-tab { 
+            flex: 1; padding: 20px; border: 2px solid #eee; border-radius: 12px; 
+            text-align: center; cursor: pointer; transition: 0.3s; background: white;
+        }
+        .method-tab.active { border-color: var(--gold); background: #fffdf5; box-shadow: 0 5px 15px rgba(212, 175, 55, 0.1); }
+        .method-tab i { font-size: 1.5rem; margin-bottom: 10px; display: block; }
+
+        /* Dynamic Input Areas */
+        .payment-form-section { display: none; animation: fadeIn 0.4s ease; }
+        .payment-form-section.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .input-box { margin-bottom: 20px; }
+        .input-box label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; color: #555; }
+        .input-box input { 
+            width: 100%; padding: 14px; border: 1px solid #ddd; border-radius: 8px; 
+            font-size: 1rem; outline: none; transition: 0.3s;
+        }
+        .input-box input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1); }
+
+        /* Credit Card Mockup */
+        .card-visual {
+            background: linear-gradient(135deg, #1a1a1a 0%, #333 100%);
+            color: white; padding: 25px; border-radius: 15px; margin-bottom: 25px;
+            position: relative; overflow: hidden; height: 180px;
+        }
+        .card-visual .chip { width: 40px; height: 30px; background: #c0c0c0; border-radius: 5px; margin-bottom: 20px; }
+        .card-visual .number { font-size: 1.4rem; letter-spacing: 2px; font-family: 'Courier New', monospace; }
+        .card-visual .bottom-info { position: absolute; bottom: 25px; left: 25px; right: 25px; display: flex; justify-content: space-between; }
+        
+        .trust-badges { display: flex; justify-content: center; gap: 20px; margin-top: 20px; opacity: 0.6; font-size: 0.8rem; }
+    </style>
+</head>
+<body style="background: #f4f7f6;">
+
+    <div class="container checkout-container">
+        <div class="card">
+            <h2 style="margin-bottom: 10px;">Payment Information</h2>
+            <p style="color: #777; margin-bottom: 30px;">Choose your payment method and enter details.</p>
+
+            <div class="payment-methods">
+                <div class="method-tab active" onclick="switchMethod('momo', this)">
+                    <i class="fas fa-mobile-alt"></i>
+                    Mobile Money
+                </div>
+                <div class="method-tab" onclick="switchMethod('card', this)">
+                    <i class="fas fa-credit-card"></i>
+                    Card Payment
+                </div>
+            </div>
+
+            <div id="momo-section" class="payment-form-section active">
+                <div class="input-box">
+                    <label>Network Operator</label>
+                    <div style="display: flex; gap: 10px;">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/9/93/MTN_Logo.svg" style="height: 30px;">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/Airtel_logo.svg" style="height: 30px;">
+                    </div>
+                </div>
+                <div class="input-box">
+                    <label>Phone Number</label>
+                    <input type="text" placeholder="07XXXXXXXX" id="momo-phone">
+                </div>
+            </div>
+
+            <div id="card-section" class="payment-form-section">
+                <div class="card-visual">
+                    <div class="chip"></div>
+                    <div class="number" id="card-display-number">•••• •••• •••• ••••</div>
+                    <div class="bottom-info">
+                        <div><small>HOLDER</small><br><span id="card-display-name">YOUR NAME</span></div>
+                        <div><small>EXPIRES</small><br><span id="card-display-expiry">MM/YY</span></div>
+                    </div>
+                </div>
+
+                <div class="input-box">
+                    <label>Cardholder Name</label>
+                    <input type="text" id="card-name" placeholder="Name on card" oninput="updateCardVisual()">
+                </div>
+                <div class="input-box">
+                    <label>Card Number</label>
+                    <input type="text" id="card-num" placeholder="0000 0000 0000 0000" maxlength="19" oninput="formatCardNumber(this); updateCardVisual()">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="input-box">
+                        <label>Expiry Date</label>
+                        <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this); updateCardVisual()">
+                    </div>
+                    <div class="input-box">
+                        <label>CVV</label>
+                        <input type="password" id="card-cvv" placeholder="123" maxlength="3">
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-gold" style="width: 100%; padding: 18px; font-size: 1.1rem; margin-top: 20px;" onclick="processFinalPayment()">
+                Complete Purchase
+            </button>
+            
+            <div class="trust-badges">
+                <span><i class="fas fa-lock"></i> SSL Encrypted</span>
+                <span><i class="fas fa-shield-alt"></i> PCI Compliant</span>
+                <span><i class="fas fa-check-circle"></i> Secure Checkout</span>
+            </div>
+        </div>
+
+        <div class="card" style="background: var(--charcoal); color: white; height: fit-content;">
+            <h3 style="border-bottom: 1px solid #333; padding-bottom: 15px; margin-bottom: 20px;">Order Summary</h3>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                <span style="opacity: 0.7;">Subtotal</span>
+                <span id="subtotal-val">0 UGX</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                <span style="opacity: 0.7;">Tax (18%)</span>
+                <span>Included</span>
+            </div>
+            <hr style="border: 0; border-top: 1px solid #333; margin: 20px 0;">
+            <div style="display: flex; justify-content: space-between; font-size: 1.4rem; font-weight: bold;">
+                <span>Total</span>
+                <span class="gold-text" id="total-val">0 UGX</span>
+            </div>
+            <p style="font-size: 0.8rem; opacity: 0.5; margin-top: 30px; text-align: center;">
+                Digital products will be available immediately after successful payment.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Load Total from Local Storage
+        const amount = localStorage.getItem('pending_total') || "0";
+        document.getElementById('subtotal-val').innerText = amount + " UGX";
+        document.getElementById('total-val').innerText = amount + " UGX";
+
+        function switchMethod(method, el) {
+            // UI Toggle
+            document.querySelectorAll('.method-tab').forEach(tab => tab.classList.remove('active'));
+            el.classList.add('active');
+
+            // Form Toggle
+            document.getElementById('momo-section').classList.remove('active');
+            document.getElementById('card-section').classList.remove('active');
+            document.getElementById(method + '-section').classList.add('active');
+        }
+
+        // --- Formatting Logic ---
+        function formatCardNumber(input) {
+            let value = input.value.replace(/\D/g, '');
+            input.value = value.replace(/(\d{4})(?=\d)/g, '$1 ');
+        }
+
+        function formatExpiry(input) {
+            let value = input.value.replace(/\D/g, '');
+            if (value.length > 2) {
+                input.value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            } else {
+                input.value = value;
+            }
+        }
+
+        function updateCardVisual() {
+            document.getElementById('card-display-number').innerText = document.getElementById('card-num').value || '•••• •••• •••• ••••';
+            document.getElementById('card-display-name').innerText = (document.getElementById('card-name').value || 'YOUR NAME').toUpperCase();
+            document.getElementById('card-display-expiry').innerText = document.getElementById('card-expiry').value || 'MM/YY';
+        }
+
+        function processFinalPayment() {
+            alert("Transaction Processing...\nPlease do not refresh the page.");
+            setTimeout(() => {
+                alert("Payment Successful! Your books are now available in your Dashboard.");
+                window.location.href = 'dashboard.html';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

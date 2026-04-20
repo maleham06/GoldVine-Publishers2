@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>GoldVine Publishers | Premier Educational Books Uganda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Hero Section with Parallax Effect */
+        .hero {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.85) 0%, rgba(22, 33, 62, 0.85) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=2070&auto=format') center/cover;
+            background-attachment: fixed;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+        
+        /* Stats Section with Background */
+        .stats-section {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.05) 0%, rgba(255, 215, 0, 0.02) 100%);
+            padding: 3rem 0;
+            position: relative;
+        }
+        
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://www.transparenttextures.com/patterns/diagmonds-light.png');
+            opacity: 0.1;
+            pointer-events: none;
+        }
+        
+        /* Testimonials Section with Background */
+        .testimonials-section {
+            background: linear-gradient(135deg, var(--charcoal) 0%, var(--charcoal-light) 100%);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .testimonials-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=2070&auto=format') center/cover;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+        
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .testimonial-card i {
+            color: var(--gold);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--charcoal);
+            text-align: center;
+            padding: 4rem 0;
+        }
+        
+        .cta-section .btn-gold-outline {
+            border-color: var(--charcoal);
+            color: var(--charcoal);
+        }
+        
+        .cta-section .btn-gold-outline:hover {
+            background: var(--charcoal);
+            color: var(--gold);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-on-scroll {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="container nav-container">
+            <div class="logo">
+                <img src="images/logo.png.jpg" alt="GoldVine Logo" onerror="this.src='https://placehold.co/200x60?text=GOLDVINE'">
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="dashboard.html">Resources</a></li>
+                <li><a href="support.html">Find Help</a></li>
+                <li><a href="login.html" class="btn-gold-outline">Login</a></li>
+                <li><a href="register.html" class="btn-gold">Register</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <h1>GoldVine Publishers <span class="gold-text">Uganda</span></h1>
+                <h2>Leading Educational <span class="gold-text">Publishers</span></h2>
+                <p>Quality learning materials for P1 - P7 and the New Competence Based Curriculum for Secondary (S1 - S3). Empowering students with clarity and knowledge.</p>
+                <div class="hero-actions">
+                    <a href="dashboard.html" class="btn-gold">Explore Books <i class="fas fa-arrow-right"></i></a>
+                    <a href="https://wa.me/256700660194" class="btn-gold-outline"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+                </div>
+            </div>
+            <div class="hero-image"></div>
+        </div>
+    </section>
+
+    <!-- Stats Section with Background -->
+    <div class="stats-section">
+        <div class="container">
+            <div class="offerings-grid">
+                <div class="card text-center">
+                    <i class="fas fa-book-open" style="font-size: 2.5rem; color: var(--gold);"></i>
+                    <h3 class="mt-2">Primary P1 - P7</h3>
+                    <p>Maths, Science, English, SST, CRE, and Readers books.</p>
+                </div>
+                <div class="card text-center">
+                    <i class="fas fa-chalkboard-user" style="font-size: 2.5rem; color: var(--gold);"></i>
+                    <h3 class="mt-2">Secondary S1 - S3</h3>
+                    <p>New CBC Curriculum: ICT, Kiswahili, Geography, Physics, and more.</p>
+                </div>
+                <div class="card text-center">
+                    <i class="fas fa-handshake" style="font-size: 2.5rem; color: var(--gold);"></i>
+                    <h3 class="mt-2">Resell Partners</h3>
+                    <p>We host and resell books from other reputable publishers at competitive rates.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonials Section -->
+    <div class="testimonials-section" style="padding: 4rem 0;">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 3rem;">
+                <h2>What Our <span class="gold-text">Customers Say</span></h2>
+                <p>Trusted by thousands of students and educators across Uganda</p>
+            </div>
+            <div class="offerings-grid">
+                <div class="testimonial-card card text-center">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"GoldVine books have transformed how I teach. The CBC curriculum materials are excellent!"</p>
+                    <h4 style="margin-top: 1rem;">- Sarah Namuli, Teacher</h4>
+                </div>
+                <div class="testimonial-card card text-center">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"The P7 revision books helped my daughter score distinction in her PLE exams."</p>
+                    <h4 style="margin-top: 1rem;">- John Mukasa, Parent</h4>
+                </div>
+                <div class="testimonial-card card text-center">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"Best educational publishers in Uganda. Quality content at affordable prices."</p>
+                    <h4 style="margin-top: 1rem;">- Dr. Luta James, Educator</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="cta-section">
+        <div class="container">
+            <h2 style="margin-bottom: 1rem;">Ready to Start Learning?</h2>
+            <p style="margin-bottom: 2rem; font-size: 1.2rem;">Join thousands of students using GoldVine books</p>
+            <a href="register.html" class="btn-gold-outline" style="font-size: 1.1rem; padding: 1rem 2rem;">Get Started Today <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3 style="color: var(--gold);">GoldVine Publishers</h3>
+                    <p>Developing future leaders through quality educational materials.</p>
+                </div>
+                <div>
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-envelope"></i> pvtgoldvine@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> +256 700 660 194</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Kampala, Uganda</p>
+                </div>
+                <div>
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 GoldVine Publishers Uganda. All Rights Reserved.</p>
+            </div>
+            <div class="admin-link-bottom">
+                <a href="admin-login.html"><i class="fas fa-crown"></i> ADMIN PORTAL</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

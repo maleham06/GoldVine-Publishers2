@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Support Center | GoldVine Publishers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background-image: url('https://www.transparenttextures.com/patterns/book-pattern.png');
+            background-repeat: repeat;
+            background-attachment: fixed;
+        }
+        .contact-info {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.95) 0%, rgba(22, 33, 62, 0.95) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .contact-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?q=80&w=2070&auto=format') center/cover;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+        .support-form {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(2px);
+        }
+        .support-container {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="container nav-container">
+            <div class="logo">
+                <img src="images/logo.png.jpg" alt="GoldVine Logo" onerror="this.src='https://placehold.co/200x60?text=GOLDVINE'">
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="dashboard.html">Resources</a></li>
+                <li><a href="support.html" class="active">Find Help</a></li>
+                <li><a href="login.html" class="btn-gold-outline">Login</a></li>
+                <li><a href="register.html" class="btn-gold">Register</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container support-container">
+        <div class="support-grid">
+            <div class="contact-info">
+                <h2><i class="fas fa-headset"></i> Get in Touch</h2>
+                <p>Our support team is available Monday to Friday, 8am - 5pm.</p>
+                
+                <div class="contact-detail">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>Physical Address</strong>
+                        <p>P.O BOX 178356, Kampala, Uganda</p>
+                    </div>
+                </div>
+                
+                <div class="contact-detail">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong>Email Support</strong>
+                        <p>pvtgoldvine@gmail.com</p>
+                    </div>
+                </div>
+                
+                <div class="contact-detail">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <strong>Call Center</strong>
+                        <p>+256 700 660 194</p>
+                    </div>
+                </div>
+                
+                <a href="https://wa.me/256700660194" class="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                </a>
+            </div>
+            
+            <div class="support-form">
+                <h3>Submit a Request</h3>
+                <form id="supportForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Your Name</label>
+                            <input type="text" id="supportName" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone/Email</label>
+                            <input type="text" id="supportContact" placeholder="Email or phone number" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Issue Type</label>
+                        <select id="supportType" required>
+                            <option value="">Select an option</option>
+                            <option value="order">Order Status / Delivery</option>
+                            <option value="product">Product Complaint</option>
+                            <option value="inquiry">General Inquiry</option>
+                            <option value="bulk">Bulk Purchase Request</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea id="supportMessage" rows="5" placeholder="Describe your issue in detail..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-gold"><i class="fas fa-paper-plane"></i> Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3 style="color: var(--gold);">GoldVine Publishers</h3>
+                    <p>Developing future leaders through quality educational materials.</p>
+                </div>
+                <div>
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-envelope"></i> pvtgoldvine@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> +256 700 660 194</p>
+                </div>
+                <div>
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 GoldVine Publishers Uganda. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/support.js"></script>
+</body>
+</html>
